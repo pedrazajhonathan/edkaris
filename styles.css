@@ -1,0 +1,222 @@
+/* Importamos una fuente redondeada y tierna, pero fácil de leer */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Caveat:wght@600;700&display=swap');
+
+:root {
+    --amarillo-fondo: #fffdf0;      /* Crema muy suave */
+    --amarillo-claro: #fff3b0;      /* Amarillo pastel */
+    --amarillo-fuerte: #ffd166;     /* Amarillo girasol */
+    --amarillo-borde: #f4a261;      /* Toque cálido miel */
+    --texto-oscuro: #4a3f35;        /* Marrón cálido (más tierno que el negro puro) */
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--amarillo-fondo);
+    /* Fondo con puntitos sutiles como de libreta */
+    background-image: radial-gradient(var(--amarillo-fuerte) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+    padding-bottom: 50px;
+}
+
+/* --- ENCABEZADO --- */
+header {
+    background: linear-gradient(135deg, var(--amarillo-claro) 0%, var(--amarillo-fuerte) 100%);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 4px dashed var(--blanco);
+    box-shadow: 0 4px 15px rgba(244, 162, 97, 0.25);
+    margin-bottom: 35px;
+}
+
+.padre {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.padre h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.8rem;
+    color: var(--texto-oscuro);
+    line-height: 1.1;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.7);
+}
+
+.padre a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: 2px solid var(--amarillo-borde);
+    box-shadow: 0 4px 0 var(--amarillo-borde);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.padre a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--amarillo-borde);
+    background-color: #fff9db;
+}
+
+.padre a:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--amarillo-borde);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+main {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* Cada sección parece una tarjetita o nota adhesiva */
+section {
+    background-color: var(--blanco);
+    padding: 30px 25px;
+    border-radius: 20px;
+    border: 2px solid var(--amarillo-claro);
+    box-shadow: 0 8px 20px rgba(244, 162, 97, 0.15);
+    position: relative;
+}
+
+section h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.3rem;
+    color: #d97706;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+/* --- LISTAS ESTILO NOTITAS --- */
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+ul li {
+    background-color: #fffbeb;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border-left: 5px solid var(--amarillo-fuerte);
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: transform 0.2s ease;
+}
+
+ul li:hover {
+    transform: translateX(6px);
+    background-color: var(--amarillo-claro);
+}
+
+/* Pequeño detalle al inicio de cada frase */
+ul li::before {
+    content: "🌻 ";
+    font-size: 1.1rem;
+}
+
+/* --- MENSAJE DE AMOR (ARTICLE) --- */
+article {
+    margin-top: 25px;
+    background: linear-gradient(135deg, #fff3b0, #ffe066);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px dashed var(--amarillo-borde);
+    text-align: center;
+    transform: rotate(-1deg); /* Inclinación leve como papel pegado */
+}
+
+article h1 {
+    color: var(--texto-oscuro);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* --- SECCIÓN "ME GUSTA" --- */
+#megusta ul li {
+    border-left-color: var(--amarillo-borde);
+}
+
+#megusta ul li::before {
+    content: "💛 ";
+}
+
+#megusta > h1:last-of-type {
+    margin-top: 25px;
+    margin-bottom: 0;
+    background-color: #fff9db;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1.9rem;
+}
+
+/* --- SECCIÓN DE LA FOTO (ESTILO POLAROID) --- */
+.caja_img {
+    background-color: var(--blanco);
+    padding: 12px 12px 35px 12px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    max-width: 320px;
+    margin: 0 auto 20px auto;
+    transform: rotate(1.5deg);
+    transition: transform 0.3s ease;
+}
+
+.caja_img:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.caja_img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* --- RESPONSIVE PARA TELÉFONO --- */
+@media (max-width: 600px) {
+    .padre h1 {
+        font-size: 2.2rem;
+    }
+
+    section {
+        padding: 22px 16px;
+    }
+
+    section h1 {
+        font-size: 1.9rem;
+    }
+
+    ul li {
+        font-size: 0.98rem;
+        padding: 12px 14px;
+    }
+}
