@@ -1,5 +1,3 @@
-
-
 * {
     margin: 0;
     padding: 0;
@@ -7,47 +5,45 @@
 }
 
 body {
-    min-height: 100vh;
-    /* Fondo degradado romántico (rosa pastel, durazno y crema) */
-    background-color: pink;
+    min-height: 100dvh;
+    background: linear-gradient(135deg, #ffd6e0, #ffe5d9, #fff6ec);
     font-family: 'Cormorant Garamond', serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 2.5rem 1rem;
-    overflow-x: hidden;
-    position: relative;
+    padding: 2rem 1rem;
+    overflow-x: clip;
 }
 
-header{
-    width: 100vw;
-    height: 100vh;
+header {
+    width: 100%;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
-
-/* Tarjeta principal tipo carta de amor */
+/* Tarjeta principal tipo carta */
 .padre {
-    background-color: rgb(255, 255, 255);
+    background-color: #ffffff;
     display: flex;
-    align-items: start;
-    position: relative;
-    padding: 20px 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 28px;
     border-radius: 20px;
-    width: 90%;
-    max-height: 300px;
+    width: min(92%, 640px);
+    min-height: 220px;
+    box-shadow: 0 12px 30px rgba(107, 45, 62, 0.12);
 }
 
-
-
-
-/* Estilo de tu mensaje */
+/* Estilo del mensaje */
 .padre h1 {
-    font-size: 1.2em;
+    width: 100%;
+    font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+    line-height: 1.55;
     font-weight: 600;
     color: #6b2d3e;
-    position: relative;
-    text-align: justify;
+    text-align: left;
+    overflow-wrap: anywhere;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
 }
