@@ -1,222 +1,230 @@
-/* Importamos una fuente redondeada y tierna, pero fácil de leer */
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Caveat:wght@600;700&display=swap');
-
-:root {
-    --amarillo-fondo: #fffdf0;      /* Crema muy suave */
-    --amarillo-claro: #fff3b0;      /* Amarillo pastel */
-    --amarillo-fuerte: #ffd166;     /* Amarillo girasol */
-    --amarillo-borde: #f4a261;      /* Toque cálido miel */
-    --texto-oscuro: #4a3f35;        /* Marrón cálido (más tierno que el negro puro) */
-    --blanco: #ffffff;
-}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Dancing+Script:wght@600;700&display=swap');
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Quicksand', sans-serif;
-    background-color: var(--amarillo-fondo);
-    /* Fondo con puntitos sutiles como de libreta */
-    background-image: radial-gradient(var(--amarillo-fuerte) 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: var(--texto-oscuro);
-    line-height: 1.6;
-    padding-bottom: 50px;
-}
-
-/* --- ENCABEZADO --- */
-header {
-    background: linear-gradient(135deg, var(--amarillo-claro) 0%, var(--amarillo-fuerte) 100%);
-    padding: 40px 20px;
-    text-align: center;
-    border-bottom: 4px dashed var(--blanco);
-    box-shadow: 0 4px 15px rgba(244, 162, 97, 0.25);
-    margin-bottom: 35px;
-}
-
-.padre {
-    max-width: 800px;
-    margin: 0 auto;
+    min-height: 100vh;
+    /* Fondo degradado romántico (rosa pastel, durazno y crema) */
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe3e8 45%, #ffd6e0 100%);
+    font-family: 'Cormorant Garamond', serif;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 15px;
-}
-
-.padre h1 {
-    font-family: 'Caveat', cursive;
-    font-size: 2.8rem;
-    color: var(--texto-oscuro);
-    line-height: 1.1;
-    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.7);
-}
-
-.padre a {
-    display: inline-block;
-    text-decoration: none;
-    background-color: var(--blanco);
-    color: var(--texto-oscuro);
-    font-weight: 700;
-    padding: 10px 22px;
-    border-radius: 25px;
-    border: 2px solid var(--amarillo-borde);
-    box-shadow: 0 4px 0 var(--amarillo-borde);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.padre a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--amarillo-borde);
-    background-color: #fff9db;
-}
-
-.padre a:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--amarillo-borde);
-}
-
-/* --- CONTENIDO PRINCIPAL --- */
-main {
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 0 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 35px;
-}
-
-/* Cada sección parece una tarjetita o nota adhesiva */
-section {
-    background-color: var(--blanco);
-    padding: 30px 25px;
-    border-radius: 20px;
-    border: 2px solid var(--amarillo-claro);
-    box-shadow: 0 8px 20px rgba(244, 162, 97, 0.15);
+    padding: 2.5rem 1rem;
+    overflow-x: hidden;
     position: relative;
 }
 
-section h1 {
-    font-family: 'Caveat', cursive;
-    font-size: 2.3rem;
-    color: #d97706;
-    text-align: center;
-    margin-bottom: 20px;
-    line-height: 1.2;
+/* Luz ambiental cálida de fondo */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.7), transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(255, 182, 193, 0.45), transparent 55%);
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* --- LISTAS ESTILO NOTITAS --- */
-ul {
-    list-style: none;
+header {
+    width: 100%;
+    max-width: 780px;
+    z-index: 2;
+    animation: fadeIn 1.4s ease-out forwards;
+}
+
+/* Tarjeta principal tipo carta de amor */
+.padre {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 182, 193, 0.6);
+    border-radius: 32px;
+    padding: 4rem 3rem 3.5rem;
+    box-shadow: 
+        0 25px 60px rgba(214, 93, 122, 0.18),
+        0 0 0 10px rgba(255, 255, 255, 0.45),
+        inset 0 0 30px rgba(255, 230, 235, 0.5);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-ul li {
-    background-color: #fffbeb;
-    padding: 14px 18px;
-    border-radius: 12px;
-    border-left: 5px solid var(--amarillo-fuerte);
-    font-weight: 600;
-    font-size: 1.05rem;
-    transition: transform 0.2s ease;
-}
-
-ul li:hover {
-    transform: translateX(6px);
-    background-color: var(--amarillo-claro);
-}
-
-/* Pequeño detalle al inicio de cada frase */
-ul li::before {
-    content: "🌻 ";
-    font-size: 1.1rem;
-}
-
-/* --- MENSAJE DE AMOR (ARTICLE) --- */
-article {
-    margin-top: 25px;
-    background: linear-gradient(135deg, #fff3b0, #ffe066);
-    padding: 20px;
-    border-radius: 15px;
-    border: 2px dashed var(--amarillo-borde);
+    align-items: center;
+    gap: 2.5rem;
     text-align: center;
-    transform: rotate(-1deg); /* Inclinación leve como papel pegado */
+    position: relative;
 }
 
-article h1 {
-    color: var(--texto-oscuro);
-    font-family: 'Quicksand', sans-serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 0;
+/* Corazón principal latiendo arriba de la carta */
+.padre::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff5e7e, #ff2a5f);
+    transform: rotate(-45deg);
+    box-shadow: 0 6px 18px rgba(255, 42, 95, 0.45);
+    animation: latido 1.4s ease-in-out infinite;
 }
 
-/* --- SECCIÓN "ME GUSTA" --- */
-#megusta ul li {
-    border-left-color: var(--amarillo-borde);
+.padre::after {
+    content: '';
+    position: absolute;
+    top: -16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    /* Dos círculos que completan el corazón usando box-shadow */
+    background: transparent;
+    pointer-events: none;
 }
 
-#megusta ul li::before {
-    content: "💛 ";
+/* Mejor usamos un corazón SVG limpio inyectado o clase .corazon-css */
+.padre::before {
+    content: '❤';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 54px;
+    top: -27px;
+    background: linear-gradient(135deg, #ff758f, #ff4d6d);
+    color: #fff;
+    font-size: 1.55rem;
+    border-radius: 50%;
+    transform: none;
+    border: 4px solid #fff5f7;
+    box-shadow: 0 8px 22px rgba(255, 77, 109, 0.4);
+    animation: latido 1.5s ease-in-out infinite;
 }
 
-#megusta > h1:last-of-type {
-    margin-top: 25px;
-    margin-bottom: 0;
-    background-color: #fff9db;
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 1.9rem;
+/* Estilo de tu mensaje */
+.padre h1 {
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.7;
+    color: #6b2d3e;
+    letter-spacing: 0.3px;
+    max-width: 640px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
-/* --- SECCIÓN DE LA FOTO (ESTILO POLAROID) --- */
-.caja_img {
-    background-color: var(--blanco);
-    padding: 12px 12px 35px 12px;
-    border-radius: 6px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    max-width: 320px;
-    margin: 0 auto 20px auto;
-    transform: rotate(1.5deg);
-    transition: transform 0.3s ease;
-}
-
-.caja_img:hover {
-    transform: rotate(0deg) scale(1.03);
-}
-
-.caja_img img {
+/* Marco Polaroid romántico para tu dibujo */
+.padre img {
     width: 100%;
+    max-width: 360px;
     height: auto;
-    display: block;
-    border-radius: 4px;
-    object-fit: cover;
+    border-radius: 16px;
+    padding: 12px 12px 32px 12px;
+    background: #ffffff;
+    box-shadow: 
+        0 18px 40px rgba(180, 70, 95, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: rotate(-1.5deg);
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+    cursor: pointer;
 }
 
-/* --- RESPONSIVE PARA TELÉFONO --- */
+.padre img:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 
+        0 28px 50px rgba(255, 77, 109, 0.28),
+        0 6px 18px rgba(255, 182, 193, 0.35);
+}
+
+/* Animación de latido suave */
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.16);
+    }
+    30% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Corazones flotantes de fondo */
+.corazon {
+    position: fixed;
+    bottom: -10vh;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    animation: flotar linear forwards;
+    filter: drop-shadow(0 2px 6px rgba(255, 77, 109, 0.25));
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    50% {
+        transform: translateY(-55vh) translateX(25px) rotate(15deg) scale(1.05);
+    }
+    85% {
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(-115vh) translateX(-20px) rotate(-15deg) scale(1.15);
+        opacity: 0;
+    }
+}
+
+/* Corazones que explotan al hacer clic o tocar la pantalla */
+.corazon-clic {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 1.4rem;
+    animation: estallar 1s ease-out forwards;
+}
+
+@keyframes estallar {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.3) rotate(var(--r));
+        opacity: 0;
+    }
+}
+
+/* Celulares */
 @media (max-width: 600px) {
-    .padre h1 {
-        font-size: 2.2rem;
+    .padre {
+        padding: 3.5rem 1.5rem 2.5rem;
+        gap: 2rem;
+        border-radius: 24px;
     }
 
-    section {
-        padding: 22px 16px;
-    }
-
-    section h1 {
-        font-size: 1.9rem;
-    }
-
-    ul li {
-        font-size: 0.98rem;
-        padding: 12px 14px;
+    .padre img {
+        max-width: 280px;
+        padding: 8px 8px 24px 8px;
     }
 }
